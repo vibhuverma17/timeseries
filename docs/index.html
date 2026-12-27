@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Time Series Forecasting, from Decomposition to Transformers</title>
+<style>:root{color-scheme:light dark;--font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--bg:#faf9f5;--card:#ffffff;--surf1:#f5f4ed;--text:#141413;--text2:#5e5d59;--text3:#87867f;--border:#e6e3da;--bstrong:#b5b3aa;--purple-f:#EEEDFE;--purple-s:#534AB7;--purple-t:#3C3489;--purple-st:#534AB7;--teal-f:#E1F5EE;--teal-s:#0F6E56;--teal-t:#085041;--teal-st:#0F6E56;--coral-f:#FAECE7;--coral-s:#993C1D;--coral-t:#712B13;--coral-st:#993C1D;--gray-f:#F1EFE8;--gray-s:#5F5E5A;--gray-t:#444441;--gray-st:#5F5E5A;--blue-f:#E6F1FB;--blue-s:#185FA5;--blue-t:#0C447C;--blue-st:#185FA5;--amber-f:#FAEEDA;--amber-s:#854F0B;--amber-t:#633806;--amber-st:#854F0B;}
+@media (prefers-color-scheme:dark){:root{--bg:#1f1e1d;--card:#2a2927;--surf1:#34332f;--text:#f0eee6;--text2:#b7b5ac;--text3:#8f8d85;--border:#3d3c37;--bstrong:#6e6d65;--purple-f:#3C3489;--purple-s:#AFA9EC;--purple-t:#CECBF6;--purple-st:#AFA9EC;--teal-f:#085041;--teal-s:#5DCAA5;--teal-t:#9FE1CB;--teal-st:#5DCAA5;--coral-f:#712B13;--coral-s:#F0997B;--coral-t:#F5C4B3;--coral-st:#F0997B;--gray-f:#444441;--gray-s:#B4B2A9;--gray-t:#D3D1C7;--gray-st:#B4B2A9;--blue-f:#0C447C;--blue-s:#85B7EB;--blue-t:#B5D4F4;--blue-st:#85B7EB;--amber-f:#633806;--amber-s:#EF9F27;--amber-t:#FAC775;--amber-st:#EF9F27;}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 var(--font);-webkit-font-smoothing:antialiased}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--blue-s);z-index:70}
+#bar-pct{position:fixed;top:7px;right:12px;z-index:70;font-size:12px;line-height:1;font-variant-numeric:tabular-nums;color:var(--blue-st);background:var(--bg);border:1px solid var(--blue-s);border-radius:999px;padding:4px 8px;pointer-events:none}
+.shell{max-width:808px;margin:0 auto;padding:0 24px}
+main{padding:56px 0 96px;min-width:0}
+h1{font-size:32px;line-height:1.2;font-weight:500;margin:0 0 14px;letter-spacing:-.01em}
+h2{font-size:24px;line-height:1.3;font-weight:500;margin:0 0 10px}
+h3{font-size:17px;line-height:1.4;font-weight:500;margin:34px 0 8px}
+h4{font-size:15px;font-weight:500;margin:18px 0 6px}
+p{margin:0 0 14px}
+ol,ul{margin:0 0 14px;padding-left:22px}
+li{margin:0 0 8px}
+a{color:var(--blue-st)}
+code.i,.ic{font:13.5px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--surf1);border:1px solid var(--border);border-radius:5px;padding:1px 5px}
+.eyebrow{font-size:13px;color:var(--text3);margin:0 0 8px}
+.lede{font-size:18px;color:var(--text2);margin:0 0 22px}
+.key{display:flex;flex-wrap:wrap;gap:8px 20px;list-style:none;padding:0;margin:0 0 18px;font-size:14px;color:var(--text2)}
+.key li{display:flex;align-items:center;gap:8px;margin:0}
+.sw{width:14px;height:14px;border-radius:4px;border:.5px solid;display:inline-block;flex:none}
+.hint{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.55;color:var(--text2);background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px 14px;margin:0 0 4px}
+.hint b{font-weight:500;color:var(--text)}
+.hint svg{flex:none;margin-top:2px}
+.toc{display:none}
+.toc-m{margin:0 0 22px;background:var(--card);border:1px solid var(--border);border-radius:12px}
+.toc-m summary{cursor:pointer;padding:11px 14px;font-weight:500;list-style:none}
+.toc-m summary::-webkit-details-marker{display:none}
+.toc-m summary::after{content:'+';float:right;color:var(--text3)}
+.toc-m[open] summary::after{content:'\2212'}
+.toc-m ol{margin:0;padding:0 14px 12px;list-style:none}
+.toc a,.toc-m a{display:flex;gap:10px;padding:6px 10px;margin-left:-10px;border-left:2px solid transparent;color:var(--text2);text-decoration:none;font-size:14px;line-height:1.4}
+.toc-m a{font-size:15px}
+.toc a b,.toc-m a b{color:var(--text3);font-weight:400;min-width:1.5em}
+.toc a:hover,.toc-m a:hover{color:var(--text)}
+.toc a.on,.toc-m a.on{color:var(--text);border-left-color:var(--blue-s);background:var(--surf1)}
+.toc h4{margin:0 0 10px;color:var(--text3);font-weight:500;font-size:13px}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc li{margin:0}
+@media (min-width:1180px){
+.shell{max-width:1140px;display:grid;grid-template-columns:230px minmax(0,760px);gap:56px;justify-content:center}
+.toc{display:block;position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:56px 0 24px}
+.toc-m{display:none}
+}
+.part{margin-top:76px;scroll-margin-top:16px}
+.part.first{margin-top:44px}
+.part-head{border-top:1px solid var(--border);padding-top:22px;margin-bottom:6px}
+.part.first .part-head{border-top:0;padding-top:0}
+.goals{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 16px;margin:12px 0 18px;font-size:15px;color:var(--text2)}
+.goals b{font-weight:500;color:var(--text)}
+.goals ul{margin:6px 0 0;padding-left:20px}
+.goals li{margin:0 0 3px}
+.takeaways{background:var(--blue-f);border:1px solid var(--blue-s);border-radius:12px;padding:6px 18px 10px;margin:28px 0 8px}
+.takeaways h3{margin:12px 0 6px;color:var(--blue-t);font-size:16px}
+.takeaways ul{margin:0;padding-left:20px;color:var(--blue-t);font-size:15px;line-height:1.6}
+.takeaways li{margin:0 0 5px}
+.qa{margin:22px 0 4px}
+.qa h3{margin:0 0 10px}
+.qa details{background:var(--card);border:1px solid var(--border);border-radius:10px;margin:0 0 8px}
+.qa summary{cursor:pointer;padding:10px 14px;font-weight:500;list-style:none;font-size:15px}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::before{content:'+';display:inline-block;width:20px;color:var(--text3)}
+.qa details[open] summary::before{content:'\2212'}
+.qa .a{padding:0 14px 12px 34px;color:var(--text2);font-size:15px;line-height:1.6}
+.qa .a p{margin:0 0 8px}
+.fold{background:var(--card);border:1px solid var(--border);border-radius:10px;margin:16px 0;font-size:15px;color:var(--text2)}.fold summary{cursor:pointer;padding:10px 14px;font-weight:500;color:var(--text)}.fold>ul{padding:0 14px 12px 32px!important}.fold .tablewrap{margin:0 14px 14px}
+.callout{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--bstrong);border-radius:10px;padding:10px 14px;margin:16px 0;font-size:15px;color:var(--text2)}
+.callout .h{display:block;font-weight:500;color:var(--text);margin-bottom:2px}
+.callout p{margin:0 0 8px}
+.callout p:last-child{margin:0}
+.callout.warn{border-left-color:var(--coral-s)}
+.callout.tip{border-left-color:var(--teal-s)}
+.callout.note{border-left-color:var(--blue-s)}
+.callout.deep{border-left-color:var(--purple-s)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 0;margin:14px 0}
+.flow .chip{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:5px 10px;font-size:14px;line-height:1.4}
+.flow .arrow{color:var(--text3);padding:0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin:22px 0 8px}
+.concept{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 18px}
+.concept.wide{grid-column:1/-1}
+.concept h3{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:16px}
+.concept p{margin:0 0 8px;font-size:15px;line-height:1.6;color:var(--text2)}
+.concept p:last-child{margin:0}
+.concept ul{margin:0;padding-left:18px;font-size:15px;line-height:1.55;color:var(--text2)}
+.concept li{margin:0 0 5px}
+.concept li:last-child{margin:0}
+figure{margin:28px 0 8px}
+figcaption{font-size:14px;line-height:1.6;color:var(--text2);margin:12px 2px 0}
+.tablewrap{overflow-x:auto;margin:12px 0 8px}
+table{width:100%;min-width:560px;border-collapse:separate;border-spacing:0;font-size:15px;line-height:1.55;background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+th,td{text-align:left;vertical-align:top;padding:10px 14px;border-bottom:1px solid var(--border)}
+th{font-weight:500;background:var(--surf1)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:500;width:24%}
+table.plain td:first-child{font-weight:400;width:auto}
+table.plain .muted{color:var(--text2);font-size:13px}
+.note{font-size:14px;color:var(--text2);margin:10px 2px 0}
+.end{margin-top:18px;padding:16px 18px;background:var(--card);border:1px solid var(--border);border-radius:12px}
+@media (hover:none){.copy{opacity:1}}
+.btn{font:inherit;font-size:14px;color:var(--text);background:var(--surf1);border:1px solid var(--bstrong);border-radius:8px;padding:6px 14px;cursor:pointer}
+.btn:hover{background:var(--card)}
+.btn:focus-visible{outline:2px solid var(--blue-s);outline-offset:2px}
+.sim{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:20px 0}
+.sim-bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:12px;font-size:14px}
+.sim-bar label{display:flex;align-items:center;gap:8px}
+.sim-bar input[type=range]{width:150px;accent-color:var(--blue-s)}
+.sim-bar output{min-width:2.4em;font-weight:500}
+.sim svg{display:block;width:100%;height:auto}
+.sim-status{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0 0;font-size:14px;color:var(--text2)}
+.sim-status b{color:var(--text);font-weight:500}
+.math{font:17px/1.8 "STIX Two Math","Cambria Math",Georgia,serif;text-align:center;margin:16px 0;padding:12px 14px;background:var(--card);border:1px solid var(--border);border-radius:10px;overflow-x:auto}
+.math sub{font-size:.72em}
+figure img{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--border);border-radius:12px}
+.toc-grp{margin:16px 0 6px;font-size:12px;font-weight:500;letter-spacing:.03em;color:var(--text3)}
+.win td{background:var(--teal-f)}
+section{scroll-margin-top:16px}
+@media (max-width:520px){.shell{padding:0 18px}main{padding:36px 0 72px}h1{font-size:28px}}
+
+.toc h4.toc-grp{margin:18px 0 6px}
+.toc h4.toc-grp:first-child{margin-top:0}
+</style>
+</head>
+<body>
+<div id="bar"></div><div id="bar-pct" aria-hidden="true">0%</div>
+<div class="shell">
+<nav class="toc" aria-label="Contents"><h4 class="toc-grp">Part I · Foundations</h4><ol><li><a href="#p-parts"><b>1</b>What a series is made of</a></li><li><a href="#p-decompose"><b>2</b>Decomposition</a></li><li><a href="#p-stationary"><b>3</b>Stationarity</a></li><li><a href="#p-walkrandom"><b>4</b>White noise, random walks and autocorrelation</a></li><li><a href="#p-smooth"><b>5</b>Smoothing</a></li></ol><h4 class="toc-grp">Part II · Classical models</h4><ol><li><a href="#p-arima"><b>6</b>From AR to SARIMA</a></li><li><a href="#p-vector"><b>7</b>Several series at once</a></li><li><a href="#p-walk"><b>8</b>Testing forecasts honestly</a></li><li><a href="#p-sarima"><b>9</b>Letting a search choose</a></li></ol><h4 class="toc-grp">Part III · Deep learning</h4><ol><li><a href="#p-deep"><b>10</b>LSTM and Transformer</a></li><li><a href="#p-inputs"><b>11</b>What goes in matters more than the model</a></li></ol><ol style="margin-top:16px"><li><a href="#part-prep">Checklist · Before you model</a></li></ol></nav>
+<main>
+<details class="toc-m"><summary>Contents</summary><h4 class="toc-grp" style="padding:0 14px">Part I · Foundations</h4><ol><li><a href="#p-parts"><b>1</b>What a series is made of</a></li><li><a href="#p-decompose"><b>2</b>Decomposition</a></li><li><a href="#p-stationary"><b>3</b>Stationarity</a></li><li><a href="#p-walkrandom"><b>4</b>White noise, random walks and autocorrelation</a></li><li><a href="#p-smooth"><b>5</b>Smoothing</a></li></ol><h4 class="toc-grp" style="padding:0 14px">Part II · Classical models</h4><ol><li><a href="#p-arima"><b>6</b>From AR to SARIMA</a></li><li><a href="#p-vector"><b>7</b>Several series at once</a></li><li><a href="#p-walk"><b>8</b>Testing forecasts honestly</a></li><li><a href="#p-sarima"><b>9</b>Letting a search choose</a></li></ol><h4 class="toc-grp" style="padding:0 14px">Part III · Deep learning</h4><ol><li><a href="#p-deep"><b>10</b>LSTM and Transformer</a></li><li><a href="#p-inputs"><b>11</b>What goes in matters more than the model</a></li></ol><ol style="margin-top:16px"><li><a href="#part-prep">Checklist · Before you model</a></li></ol></details>
+<header>
+<p class="eyebrow">A primer with one worked example, Apple's share price</p>
+<h1>Time Series Forecasting, from Decomposition to Transformers</h1>
+<p class="lede">Forecasting methods are easy to run and easy to fool yourself with. This page explains the main ones in order, from splitting a series into parts to training a Transformer, and tests each on the same share price against the simplest forecast there is: tomorrow equals today.</p>
+<figure><img src="gifs/walk_forward.gif" alt="A window slides along a series: fit, forecast one day, compare with what happened, move on"><figcaption>Walk-forward testing, the fairest way to score a forecast: only the past is used, and each forecast is checked before the next is made.</figcaption></figure>
+<div class="goals"><b>By the end you should be able to</b><ul><li>say whether a series is stationary, and make it so</li><li>read AR, MA, ARIMA and SARIMA orders</li><li>test a forecast without leaking the future</li><li>spot a good-looking plot that contains no skill</li></ul></div>
+</header>
+
+<div class="part first" id="part-one"><div class="part-head"><p class="eyebrow">Part I</p><h2>Foundations</h2><p>What a series is made of, and what must be true before a model can be trusted. <a href="../experiments/foundations/">Code</a></p></div>
+
+<section id="p-parts"><h3>1 · What a series is made of</h3>
+<p>A time series is a list of values in time order at regular intervals. It is usually described as four parts:</p>
+<div class="grid"><div class="concept"><h3>Trend</h3><p>The long-term direction.</p></div><div class="concept"><h3>Seasonality</h3><p>A pattern that repeats at a fixed interval, such as every week or every December.</p></div><div class="concept"><h3>Cycle</h3><p>Rises and falls with no fixed length, such as a business cycle.</p></div><div class="concept"><h3>Noise</h3><p>What is left: random movement with no pattern.</p></div></div>
+<p>If the seasonal swing stays the same size, the parts add up (<b>additive</b>). If it grows with the level, they multiply (<b>multiplicative</b>), and taking logs turns the second case into the first.</p></section>
+
+<section id="p-decompose"><h3>2 · Decomposition</h3>
+<p><b>Classical decomposition</b> takes a moving average as the trend, then averages what remains at each point of the season. It is simple, assumes the season never changes, and is easily bent by outliers. <b>STL</b> uses local regression (LOESS) instead, so the season can change slowly, and it can be made robust to outliers. It only handles additive series.</p>
+<figure><img src="figures/decomposition.png" alt="Apple's price split by classical decomposition and by STL"><figcaption>Both methods were told to look for a 30-day season, so both return one. A decomposition always finds what you ask for; it does not test whether it is real.</figcaption></figure></section>
+
+<section id="p-stationary"><h3>3 · Stationarity</h3>
+<p>A series is (weakly) <b>stationary</b> when its mean, variance and autocorrelation do not change over time. Forecasting assumes the future behaves like the past, and stationarity is that assumption made precise.</p>
+<div class="tablewrap"><table><tr><th>Test</th><th>Starts by assuming</th><th>Small p-value means</th></tr><tr><td>ADF</td><td>Not stationary (a unit root)</td><td>Stationary</td></tr><tr><td>KPSS</td><td>Stationary</td><td>Not stationary</td></tr></table></div>
+<p>Use both, since they fail in different ways. On Apple's price:</p>
+<div class="tablewrap"><table><tr><th>Series</th><th>ADF p</th><th>KPSS p</th><th>Verdict</th></tr><tr><td>Price</td><td>0.63</td><td>0.01</td><td>Not stationary</td></tr><tr><td>Log, square root, Box-Cox</td><td>0.60–0.64</td><td>0.01</td><td>Not stationary</td></tr><tr><td>Minus a linear trend</td><td>0.49</td><td>0.10</td><td>Tests disagree</td></tr><tr class="win"><td>First difference</td><td>0.00</td><td>0.10</td><td>Stationary</td></tr></table></div>
+<div class="callout tip"><span class="h">What each fix is for</span>Logs and Box-Cox steady the <em>variance</em>. Differencing, today minus yesterday, removes a <em>trend</em>. A price needs the second, and often both: the difference of logs is the daily return.</div></section>
+
+<section id="p-walkrandom"><h3>4 · White noise, random walks and autocorrelation</h3>
+<p><b>White noise</b> has a constant mean and variance and no link between one value and the next. A <b>random walk</b> adds up white noise:</p>
+<div class="math">y<sub>t</sub> = y<sub>t−1</sub> + e<sub>t</sub></div>
+<p>For a random walk the best forecast of tomorrow is today's value. The <b>autocorrelation function (ACF)</b> shows how strongly a series relates to itself some days earlier. The <b>partial</b> version (PACF) removes the effect of the days in between.</p>
+<div class="sim" id="sim-ar"><div class="sim-bar"><label>Memory φ <input type="range" min="0" max="1" step="0.05" value="0.6" id="phi"><output id="phi-o"></output></label><button class="btn" type="button" id="ar-new">New series</button></div><svg id="ar-s" role="img" aria-label="Simulated series"></svg><svg id="ar-a" role="img" aria-label="Autocorrelation of the simulated series"></svg><div class="sim-status" id="ar-t"></div></div>
+<p class="note">Try φ = 0, then 0.6, then 1. Each day is φ times the day before, plus noise.</p>
+<figure><img src="figures/acf_pacf.png" alt="ACF and PACF of Apple's price and of its daily changes"><figcaption>The price still resembles itself 30 days later, like φ = 1. Its daily changes remember almost nothing, like φ = 0. Together that is the signature of a random walk.</figcaption></figure></section>
+
+<section id="p-smooth"><h3>5 · Smoothing</h3>
+<p>Smoothing averages out noise to show the level. A simple moving average weighs the last <i>n</i> days equally; an exponential one weighs recent days more. Exponential smoothing also forecasts: <b>SES</b> tracks a level, <b>Holt</b> adds a trend, <b>Holt-Winters</b> adds a season. A smaller α gives a smoother line that reacts later.</p>
+<figure><img src="figures/smoothing.png" alt="Apple's price with four smoothed versions"><figcaption>Every smoother lags behind turning points. That is the price of ignoring noise.</figcaption></figure></section>
+<div class="takeaways"><h3>Key takeaways</h3><ul><li>Decomposition describes; it does not prove a season exists.</li><li>Check stationarity with ADF and KPSS together.</li><li>Differencing removes trends; logs do not.</li></ul></div></div>
+
+<div class="part" id="part-two"><div class="part-head"><p class="eyebrow">Part II</p><h2>Classical models</h2><p>Models built from past values and past errors, and the right way to score them. <a href="../experiments/classical/">Code</a></p></div>
+
+<section id="p-arima"><h3>6 · From AR to SARIMA</h3>
+<div class="tablewrap"><table><tr><th>Model</th><th>Predicts from</th><th>How to pick the order</th></tr><tr><td>AR(p)</td><td>The last p values</td><td>PACF cuts off after lag p</td></tr><tr><td>MA(q)</td><td>The last q forecast errors</td><td>ACF cuts off after lag q</td></tr><tr><td>ARMA(p,q)</td><td>Both</td><td>Compare AIC or BIC</td></tr><tr><td>ARIMA(p,d,q)</td><td>Both, after differencing d times</td><td>d from the stationarity tests</td></tr><tr><td>SARIMA(p,d,q)(P,D,Q,s)</td><td>The same again, s steps apart</td><td>s from the calendar</td></tr></table></div>
+<div class="math">AR(1): y<sub>t</sub> = c + φ y<sub>t−1</sub> + e<sub>t</sub> &nbsp;&nbsp;&nbsp; MA(1): y<sub>t</sub> = c + e<sub>t</sub> + θ e<sub>t−1</sub></div>
+<p>All of these forecast by fading toward an average. How fast they fade depends on how much memory the series has, and daily price changes have almost none:</p>
+<figure><img src="figures/arima_family.png" alt="Forecasts from four models hug zero while actual changes swing by several dollars"><figcaption>Sixty days forecast from one starting point. All eight models score an MSE of 17.81 to 18.57. Predicting no change: 17.50. <a href="../experiments/classical/arima_family/">Full table</a></figcaption></figure></section>
+
+<section id="p-vector"><h3>7 · Several series at once</h3>
+<p><b>VAR</b>, <b>VMA</b> and <b>VARMA</b> do the same with several series, each predicted from the past of all. A <b>Granger test</b> asks whether that is worthwhile: does the past of X improve a forecast of Y beyond Y's own past? It is a statement about prediction, not cause.</p>
+<div class="callout warn"><span class="h">A leak that looked like a discovery</span>The first version of this experiment found that one of Apple and Tesla helps predict the other (p = 0.001; 0.0002 on the dates used here). Apple's column had been shifted by a day, so "yesterday's" Tesla price was really the same day's. With the dates lined up, p = 0.67.</div></section>
+
+<section id="p-walk"><h3>8 · Testing forecasts honestly</h3>
+<p>Random train/test splits let a model see the future. Split by date, or better, <b>walk forward</b>: fit, forecast, reveal, repeat. Then compare with a naive forecast, using the same error measure.</p>
+<div class="tablewrap"><table><tr><th>Measure</th><th>What it tells you</th></tr><tr><td>RMSE, MSE</td><td>Typical error size; big misses count more. RMSE is in the units of the data.</td></tr><tr><td>MAPE</td><td>Error as a percentage. Breaks down near zero.</td></tr><tr><td>AIC, BIC</td><td>Fit minus a penalty for parameters. For choosing between models on the same data, not for judging forecasts.</td></tr></table></div>
+<figure><img src="figures/rolling_arima.png" alt="One-day-ahead forecasts follow the actual price one day late"><figcaption>It looks accurate because each forecast starts from yesterday's price. Over 450 days ARIMA's RMSE is $2.93 to $2.95, and yesterday's price alone scores $2.86. <a href="../experiments/classical/rolling_arima/">Full table</a></figcaption></figure></section>
+
+<section id="p-sarima"><h3>9 · Letting a search choose</h3>
+<p><code class="i">auto_arima</code> tries many orders and keeps the lowest AIC. That finds the best member of the family, not proof that the family helps.</p>
+<figure><img src="figures/sarima.png" alt="SARIMA forecast rises while the price falls, inside a wide interval"><figcaption>RMSE $18.51 against $12.77 for the last price. Repeated from 20 start days the two are level. The most useful output is the shaded interval, which held 90% of the actual prices. <a href="../experiments/classical/sarima/">Full results</a></figcaption></figure></section>
+<div class="takeaways"><h3>Key takeaways</h3><ul><li>Orders describe memory: p for values, q for errors, d for differencing, s for the season.</li><li>A one-step plot always looks good. Compare with yesterday's value.</li><li>One test window is an anecdote; use many start days.</li></ul></div></div>
+
+<div class="part" id="part-three"><div class="part-head"><p class="eyebrow">Part III</p><h2>Deep learning</h2><p>Networks that learn the pattern instead of being told its form. <a href="../experiments/deep_learning/">Code</a></p></div>
+<section id="p-deep"><h3>10 · LSTM and Transformer</h3>
+<p>An <b>LSTM</b> reads the window one day at a time and carries a memory forward. A <b>Transformer</b> looks at all days at once and learns which matter. For how each works, see <a href="https://vibhuverma17.github.io/nn2llms/#p-lstm">LSTMs</a> and <a href="https://vibhuverma17.github.io/nn2llms/#p-bridge">Transformers</a> in nn2llms.</p>
+<div class="tablewrap"><table><tr><th>MAPE, next five closes</th><th>Raw prices</th><th>Returns</th></tr><tr class="win"><td>No change</td><td>2.14%</td><td>2.14%</td></tr><tr><td>LSTM</td><td>2.84%</td><td>2.12%</td></tr><tr><td>Transformer, original</td><td>2.58%</td><td>2.12%</td></tr><tr><td>Transformer, with embedding</td><td>66.28%</td><td>2.13%</td></tr></table></div>
+<figure><img src="figures/transformer_vs_lstm.png" alt="On raw prices one Transformer stays flat near 20 dollars; on returns every model tracks the price"><figcaption>Top: trained on prices of at most $30, then asked about prices up to $257. Bottom: the same networks trained on returns.</figcaption></figure></section>
+<section id="p-inputs"><h3>11 · What goes in matters more than the model</h3>
+<ul><li><b>Give networks stationary inputs.</b> On raw prices the test set is outside anything seen in training. Returns look alike in 1985 and 2025.</li><li><b>Watch normalization on narrow inputs.</b> Layer normalization over a single feature always outputs the same constant. The original Transformer did this, so its attention never saw a price. <a href="../experiments/deep_learning/transformer_vs_lstm/">Details</a></li><li><b>Explain small wins.</b> The 0.02-point edge on returns equals adding the average historical drift to the last price, with no network.</li></ul></section>
+<div class="takeaways"><h3>Key takeaways</h3><ul><li>Train on returns or another stationary form.</li><li>A bigger model cannot find a signal that is not there.</li><li>Share prices are close to a random walk. Series with real seasons, such as demand, traffic or energy use, reward these methods far more.</li></ul></div></div>
+
+<div class="part" id="part-prep"><div class="part-head"><p class="eyebrow">Checklist</p><h2>Before you model</h2></div>
+<ul><li><b>Missing dates:</b> a date with no value and a date that is absent are different problems. Fill forward or interpolate; never fill backward in a forecast, since that uses the future.</li><li><b>Outliers:</b> interpolate, transform or smooth, and keep a note of what changed.</li><li><b>Resampling:</b> going from daily to monthly averages out noise; going from monthly to daily invents data.</li><li><b>Baseline first:</b> last value, last season's value, or drift.</li></ul>
+<p class="note">For learning only: nothing here is investment advice.</p></div>
+</main>
+</div>
+<script>
+(function(){
+var bar=document.getElementById('bar'),pct=document.getElementById('bar-pct'),links=[].slice.call(document.querySelectorAll('.toc a')),secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+function onScroll(){var h=document.documentElement,m=h.scrollHeight-h.clientHeight,p=m>0?Math.round(100*h.scrollTop/m):0;bar.style.width=p+'%';pct.textContent=p+'%';
+ var k=0;secs.forEach(function(s,i){if(s.getBoundingClientRect().top<120)k=i;});links.forEach(function(a,i){a.classList.toggle('on',i===k);});}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+})();
+function line(svg,series,o){var W=640,H=o.h||200,L=44,R=10,T=10,B=26,ns='http://www.w3.org/2000/svg';svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.textContent='';
+ function el(n,a,t){var e=document.createElementNS(ns,n);for(var k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;svg.appendChild(e);}
+ function X(i,n){return L+(W-L-R)*i/(n-1);}function Y(v){return T+(H-T-B)*(1-(v-o.min)/(o.max-o.min));}
+ (o.ticks||[]).forEach(function(v){el('line',{x1:L,x2:W-R,y1:Y(v),y2:Y(v),style:'stroke:var(--border)'});el('text',{x:L-6,y:Y(v)+4,'text-anchor':'end',style:'font:11px var(--font);fill:var(--text3)'},o.fmt?o.fmt(v):v);});
+ series.forEach(function(s){var n=s.data.length;
+  if(s.bars)s.data.forEach(function(v,i){var a=Y(Math.max(0,v)),b=Y(Math.min(0,v));el('rect',{x:X(i,n)-(s.w||5)/2,y:a,width:s.w||5,height:Math.max(1,b-a),style:'fill:'+s.color});});
+  else el('path',{d:s.data.map(function(v,i){return(i?'L':'M')+X(i,n).toFixed(1)+' '+Y(v).toFixed(1);}).join(''),style:'fill:none;stroke-width:1.8;stroke:'+s.color+(s.dash?';stroke-dasharray:5 4':'')});});
+ el('text',{x:(L+W-R)/2,y:H-6,'text-anchor':'middle',style:'font:11px var(--font);fill:var(--text2)'},o.label||'');}
+function randn(){return Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(2*Math.PI*Math.random());}
+(function(){var phi=document.getElementById('phi'),e;
+function fresh(){e=[];for(var i=0;i<300;i++)e.push(randn());draw();}
+function draw(){var p=+phi.value,y=[0],n=300,i,k,m=0,v=0;for(i=1;i<n;i++)y.push(p*y[i-1]+e[i]);
+ y.forEach(function(x){m+=x/n;});y.forEach(function(x){v+=(x-m)*(x-m);});var acf=[];for(k=0;k<=30;k++){var s=0;for(i=k;i<n;i++)s+=(y[i]-m)*(y[i-k]-m);acf.push(s/v);}
+ var lo=Math.min.apply(null,y),hi=Math.max.apply(null,y);
+ line(document.getElementById('ar-s'),[{data:y,color:'var(--blue-s)'}],{min:lo,max:hi,h:170,label:'300 days',ticks:[Math.ceil(lo),0,Math.floor(hi)]});
+ line(document.getElementById('ar-a'),[{data:acf,color:'var(--teal-s)',bars:1}],{min:-.4,max:1,h:150,ticks:[0,.5,1],label:'autocorrelation at lags 0 to 30'});
+ document.getElementById('phi-o').textContent=p.toFixed(2);
+ document.getElementById('ar-t').innerHTML='<span>'+(p===0?'<b>White noise</b>: nothing to predict from.':p===1?'<b>Random walk</b>: not stationary. The best forecast is today’s value.':'<b>Stationary</b>: today’s value fades by '+Math.round((1-p)*100)+'% a day toward the mean.')+'</span>';}
+phi.addEventListener('input',draw);document.getElementById('ar-new').addEventListener('click',fresh);fresh();})();
+</script>
+</body>
+</html>

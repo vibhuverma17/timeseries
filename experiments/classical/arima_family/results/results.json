@@ -1,0 +1,77 @@
+{
+  "train_days": 240,
+  "test_days": 60,
+  "models": {
+    "No change": {
+      "kind": "baseline",
+      "mse_change": 17.501909697172223,
+      "rmse_price": 14.66050095064344,
+      "seconds": 0.0
+    },
+    "Average change": {
+      "kind": "baseline",
+      "mse_change": 17.868707816056038,
+      "rmse_price": 22.596488152052654,
+      "seconds": 0.0
+    },
+    "AR(30)": {
+      "kind": "one series",
+      "mse_change": 18.193457566826975,
+      "rmse_price": 24.84048779101955,
+      "seconds": 0.0
+    },
+    "MA(30)": {
+      "kind": "one series",
+      "mse_change": 18.138503953015835,
+      "rmse_price": 29.61706223910877,
+      "seconds": 2.6
+    },
+    "ARMA(7,7)": {
+      "kind": "one series",
+      "mse_change": 17.812861984208958,
+      "rmse_price": 22.304849843614374,
+      "seconds": 0.4
+    },
+    "ARIMA(7,1,7)": {
+      "kind": "one series",
+      "mse_change": 17.906144055214785,
+      "rmse_price": 21.380365592986127,
+      "seconds": 0.4
+    },
+    "SARIMA(7,1,7)(0,1,1,12)": {
+      "kind": "one series",
+      "mse_change": 18.56810210648187,
+      "rmse_price": 33.21417106918691,
+      "seconds": 1.7
+    },
+    "VAR(7)": {
+      "kind": "AAPL + TSLA",
+      "mse_change": 17.971328076361836,
+      "rmse_price": 23.645555873524412,
+      "seconds": 0.0
+    },
+    "VMA(7)": {
+      "kind": "AAPL + TSLA",
+      "mse_change": 17.91332250545762,
+      "rmse_price": 23.44947569788315,
+      "seconds": 1.0
+    },
+    "VARMA(1,1)": {
+      "kind": "AAPL + TSLA",
+      "mse_change": 17.847664024322775,
+      "rmse_price": 22.849893684132887,
+      "seconds": 0.2
+    }
+  },
+  "granger_p": {
+    "levels": {
+      "AAPL\u2192TSLA": 0.13003925790970366,
+      "TSLA\u2192AAPL": 0.6706852756855244
+    },
+    "changes": {
+      "AAPL\u2192TSLA": 0.1261124516752796,
+      "TSLA\u2192AAPL": 0.6715046164390186
+    }
+  },
+  "granger_p_notebook": 0.0001579099244717784
+}

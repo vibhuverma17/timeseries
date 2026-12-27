@@ -1,0 +1,26 @@
+{
+  "forecasts": 450,
+  "models": {
+    "No change": {
+      "rmse": 2.8633895565644543,
+      "direction": null,
+      "p_vs_no_change": null
+    },
+    "Window average": {
+      "rmse": 2.8886361280158086,
+      "direction": 0.5133333333333333,
+      "p_vs_no_change": 0.0863665170130515
+    },
+    "ARIMA(1,0,1) on returns": {
+      "rmse": 2.9506283930860717,
+      "direction": 0.5355555555555556,
+      "p_vs_no_change": 0.002125541890905926
+    },
+    "ARIMA(1,1,1) on returns": {
+      "rmse": 2.9267711347745964,
+      "direction": 0.5355555555555556,
+      "p_vs_no_change": 0.013957312702018585
+    }
+  },
+  "up_days": 0.5466666666666666
+}

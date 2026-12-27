@@ -1,0 +1,9 @@
+AAPL, 2023-01-01 to 2025-03-15: 450 one-day-ahead forecasts, 100-day window
+
+Model                      RMSE (USD)  Direction right  p vs no change
+No change                       2.863                -               -
+Window average                  2.889            51.3%            0.09
+ARIMA(1,0,1) on returns         2.951            53.6%            0.00
+ARIMA(1,1,1) on returns         2.927            53.6%            0.01
+
+The price rose on 54.7% of these days.

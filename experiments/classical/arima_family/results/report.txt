@@ -1,0 +1,19 @@
+AAPL daily change, 2024-01-01 to 2025-03-15: 240 training days, 60 test days,
+all forecast from the last training day
+
+Model                     Uses           MSE, change  RMSE, price  Fit (s)
+No change                 baseline             17.50        14.66      0.0
+Average change            baseline             17.87        22.60      0.0
+AR(30)                    one series           18.19        24.84      0.0
+MA(30)                    one series           18.14        29.62      2.6
+ARMA(7,7)                 one series           17.81        22.30      0.4
+ARIMA(7,1,7)              one series           17.91        21.38      0.4
+SARIMA(7,1,7)(0,1,1,12)   one series           18.57        33.21      1.7
+VAR(7)                    AAPL + TSLA          17.97        23.65      0.0
+VMA(7)                    AAPL + TSLA          17.91        23.45      1.0
+VARMA(1,1)                AAPL + TSLA          17.85        22.85      0.2
+
+Granger causality, p at lag 14
+  on levels   AAPL→TSLA 0.130   TSLA→AAPL 0.671
+  on changes  AAPL→TSLA 0.126   TSLA→AAPL 0.672
+  notebook's setup (AAPL lagged one day, which leaks): TSLA→AAPL 0.0002

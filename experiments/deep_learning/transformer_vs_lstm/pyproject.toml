@@ -1,0 +1,9 @@
+[project]
+name = "transformer-vs-lstm"
+version = "0.1.0"
+description = "A small Transformer against an LSTM on a stock price"
+requires-python = ">=3.11,<3.13"
+dependencies = ["numpy>=1.26", "pandas>=2.2,<3", "scipy>=1.11", "matplotlib>=3.8", "statsmodels>=0.14.4", "yfinance>=0.2.54", "tensorflow>=2.18"]
+
+[tool.uv]
+package = false

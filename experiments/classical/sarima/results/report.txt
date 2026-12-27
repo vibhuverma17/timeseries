@@ -1,0 +1,10 @@
+AAPL, 2023-04-26 to 2025-03-15: 425 training days, 48 test days
+auto_arima chose (0, 1, 1)(1, 0, 0, 5), AIC -2454.3
+
+RMSE (USD)        Last 48 days      Mean of 20 starts, 20 days ahead
+Auto SARIMA              18.51                          9.41 ± 5.00
+Last price               12.77                          9.67 ± 4.78
+Drift                    17.98                          9.47 ± 5.06
+
+SARIMA beat the last price from 13 of 20 start days.
+The 95% interval held 90% of the test prices.

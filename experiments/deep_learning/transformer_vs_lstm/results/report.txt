@@ -1,0 +1,12 @@
+AAPL, 1980-12-12 to 2025-03-15: 8923 training days, 2231 test days
+MAPE over the next five closes, mean ± std of 3 seeds
+
+Model                            Parameters        Raw prices           Returns
+No change                                 0             2.14%             2.14%
+LSTM                                171,905      2.84 ± 0.46%      2.12 ± 0.00%
+Transformer (notebook)               17,205      2.58 ± 0.08%      2.12 ± 0.00%
+Transformer (with embedding)         18,181     66.28 ± 1.07%      2.13 ± 0.00%
+
+Does the first attention layer's input depend on the prices?
+  Transformer (notebook): no
+  Transformer (with embedding): yes

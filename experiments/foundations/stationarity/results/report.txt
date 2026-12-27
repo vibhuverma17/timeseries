@@ -1,0 +1,22 @@
+AAPL daily close, 2024-01-01 to 2025-03-15, 301 days
+
+Series                    ADF p   KPSS p     KS p   ADF and KPSS agree on
+Price                     0.626    0.010    0.000   not stationary
+Log                       0.644    0.010    0.000   not stationary
+Square root               0.635    0.010    0.000   not stationary
+Box-Cox                   0.595    0.010    0.000   not stationary
+Minus linear trend        0.491    0.100    0.000   nothing (they disagree)
+Seasonally adjusted       0.642    0.010    0.000   not stationary
+Minus 12-day average      0.000    0.100    0.166   stationary
+First difference          0.000    0.100    0.628   stationary
+Second difference         0.000    0.100    0.215   stationary
+
+KPSS p-values are clipped to 0.01-0.10.
+
+Ljung-Box p at lag 10 (small = autocorrelated, so not white noise)
+  White noise         0.190
+  Random walk         0.000
+  AAPL price          0.000
+  AAPL daily change   0.842
+
+Residual std (USD): classical 4.87, stl 4.91

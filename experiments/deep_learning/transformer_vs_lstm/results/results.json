@@ -1,0 +1,173 @@
+{
+  "train_days": 8923,
+  "test_days": 2231,
+  "naive_mape": 0.021353245644074655,
+  "attention_sees_input": {
+    "Transformer (notebook)": false,
+    "Transformer (with embedding)": true
+  },
+  "runs": [
+    {
+      "model": "LSTM",
+      "inputs": "raw prices",
+      "seed": 0,
+      "mape": 0.033313717514516394,
+      "params": 171905,
+      "epochs": 25,
+      "seconds": 26.9
+    },
+    {
+      "model": "LSTM",
+      "inputs": "raw prices",
+      "seed": 1,
+      "mape": 0.024336997035569376,
+      "params": 171905,
+      "epochs": 25,
+      "seconds": 27.0
+    },
+    {
+      "model": "LSTM",
+      "inputs": "raw prices",
+      "seed": 2,
+      "mape": 0.0274166100099612,
+      "params": 171905,
+      "epochs": 25,
+      "seconds": 26.8
+    },
+    {
+      "model": "Transformer (notebook)",
+      "inputs": "raw prices",
+      "seed": 0,
+      "mape": 0.025322688793710874,
+      "params": 17205,
+      "epochs": 15,
+      "seconds": 27.9
+    },
+    {
+      "model": "Transformer (notebook)",
+      "inputs": "raw prices",
+      "seed": 1,
+      "mape": 0.025294887892067224,
+      "params": 17205,
+      "epochs": 18,
+      "seconds": 30.9
+    },
+    {
+      "model": "Transformer (notebook)",
+      "inputs": "raw prices",
+      "seed": 2,
+      "mape": 0.02663676755446044,
+      "params": 17205,
+      "epochs": 7,
+      "seconds": 17.0
+    },
+    {
+      "model": "Transformer (with embedding)",
+      "inputs": "raw prices",
+      "seed": 0,
+      "mape": 0.672364440765512,
+      "params": 18181,
+      "epochs": 25,
+      "seconds": 18.3
+    },
+    {
+      "model": "Transformer (with embedding)",
+      "inputs": "raw prices",
+      "seed": 1,
+      "mape": 0.6512426861562693,
+      "params": 18181,
+      "epochs": 25,
+      "seconds": 18.7
+    },
+    {
+      "model": "Transformer (with embedding)",
+      "inputs": "raw prices",
+      "seed": 2,
+      "mape": 0.6648672016570544,
+      "params": 18181,
+      "epochs": 25,
+      "seconds": 18.8
+    },
+    {
+      "model": "LSTM",
+      "inputs": "returns",
+      "seed": 0,
+      "mape": 0.021200998682242803,
+      "params": 171905,
+      "epochs": 6,
+      "seconds": 7.1
+    },
+    {
+      "model": "LSTM",
+      "inputs": "returns",
+      "seed": 1,
+      "mape": 0.021199743961373654,
+      "params": 171905,
+      "epochs": 6,
+      "seconds": 7.0
+    },
+    {
+      "model": "LSTM",
+      "inputs": "returns",
+      "seed": 2,
+      "mape": 0.021207407768093926,
+      "params": 171905,
+      "epochs": 6,
+      "seconds": 6.5
+    },
+    {
+      "model": "Transformer (notebook)",
+      "inputs": "returns",
+      "seed": 0,
+      "mape": 0.02114983003961577,
+      "params": 17205,
+      "epochs": 25,
+      "seconds": 32.3
+    },
+    {
+      "model": "Transformer (notebook)",
+      "inputs": "returns",
+      "seed": 1,
+      "mape": 0.021164701743475674,
+      "params": 17205,
+      "epochs": 23,
+      "seconds": 29.1
+    },
+    {
+      "model": "Transformer (notebook)",
+      "inputs": "returns",
+      "seed": 2,
+      "mape": 0.021178844143901348,
+      "params": 17205,
+      "epochs": 25,
+      "seconds": 29.8
+    },
+    {
+      "model": "Transformer (with embedding)",
+      "inputs": "returns",
+      "seed": 0,
+      "mape": 0.0212897206854063,
+      "params": 18181,
+      "epochs": 21,
+      "seconds": 12.8
+    },
+    {
+      "model": "Transformer (with embedding)",
+      "inputs": "returns",
+      "seed": 1,
+      "mape": 0.02130974613488497,
+      "params": 18181,
+      "epochs": 25,
+      "seconds": 12.7
+    },
+    {
+      "model": "Transformer (with embedding)",
+      "inputs": "returns",
+      "seed": 2,
+      "mape": 0.02132508438819893,
+      "params": 18181,
+      "epochs": 18,
+      "seconds": 7.2
+    }
+  ]
+}

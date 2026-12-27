@@ -1,0 +1,20 @@
+# Prices downloaded by any experiment
+experiments/*/*/data/
+
+# Training outputs: metrics, results, figures
+experiments/*/*/runs/
+*.keras
+*.h5
+
+# Logs and temp files
+*.log
+*.tmp
+
+# Environment / OS
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+
+# Curated results to publish, copied out of runs/ on purpose
+!experiments/*/*/results/**
