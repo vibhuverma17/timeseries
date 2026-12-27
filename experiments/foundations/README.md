@@ -1,6 +1,6 @@
 # Part I: foundations
 
-What to check before fitting anything, from [Part I of the page](../../docs/index.html#part-one). For the models
+What to check before fitting anything, from [Part I of the page](https://vibhuverma17.github.io/timeseries/#part-one). For the models
 themselves, see [classical models](../classical/).
 
 ## [Stationarity](stationarity/)
@@ -14,4 +14,4 @@ price breaks that, so it has to be transformed first, and tests say whether the 
 variance, not the trend. The daily changes look like white noise (Ljung-Box p = 0.84), so past changes
 hold little that a linear model could use.
 
-[Code and full results](stationarity/) · [Explained on the page](../../docs/index.html#p-stationary)
+[Code and full results](stationarity/) · [Explained on the page](https://vibhuverma17.github.io/timeseries/#p-stationary)

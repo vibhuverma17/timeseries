@@ -4,7 +4,7 @@ Forecasting a share price, from decomposition and stationarity tests to ARIMA mo
 Transformer: one illustrated page that explains the methods, and a small experiment for each, all run
 on a Mac and all compared with the simplest possible forecast, "tomorrow's price is today's".
 
-**Read the page: [`docs/index.html`](docs/index.html)** (download the repo and open it in a browser)
+**Read the page: [Time Series Forecasting, from Decomposition to Transformers](https://vibhuverma17.github.io/timeseries/)**
 
 ![A forecast window sliding along a series: fit, predict one day, compare, move on](docs/gifs/walk_forward.gif)
 
@@ -15,9 +15,9 @@ series close to a random walk should give, and it only shows because every exper
 
 | Part | What it covers | Code |
 |---|---|---|
-| [I. Foundations](docs/index.html#part-one) | Trend, seasonality, stationarity, autocorrelation, smoothing | [1 experiment](experiments/foundations/) |
-| [II. Classical models](docs/index.html#part-two) | AR, MA, ARIMA, SARIMA, vector models, Granger causality, walk-forward testing | [3 experiments](experiments/classical/) |
-| [III. Deep learning](docs/index.html#part-three) | An LSTM against a Transformer, and why the inputs matter more than either | [1 experiment](experiments/deep_learning/) |
+| [I. Foundations](https://vibhuverma17.github.io/timeseries/#part-one) | Trend, seasonality, stationarity, autocorrelation, smoothing | [1 experiment](experiments/foundations/) |
+| [II. Classical models](https://vibhuverma17.github.io/timeseries/#part-two) | AR, MA, ARIMA, SARIMA, vector models, Granger causality, walk-forward testing | [3 experiments](experiments/classical/) |
+| [III. Deep learning](https://vibhuverma17.github.io/timeseries/#part-three) | An LSTM against a Transformer, and why the inputs matter more than either | [1 experiment](experiments/deep_learning/) |
 
 [`docs/`](docs/) lists every section.
 

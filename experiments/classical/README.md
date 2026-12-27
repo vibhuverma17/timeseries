@@ -1,6 +1,6 @@
 # Part II: classical models
 
-Three experiments for [Part II of the page](../../docs/index.html#part-two), all on Apple's daily close. For the tests that
+Three experiments for [Part II of the page](https://vibhuverma17.github.io/timeseries/#part-two), all on Apple's daily close. For the tests that
 come first, see [foundations](../foundations/); for neural networks, [deep learning](../deep_learning/).
 
 ## [ARIMA family](arima_family/)
@@ -13,7 +13,7 @@ come first, see [foundations](../foundations/); for neural networks, [deep learn
 **Our result:** All eight lose to predicting no change (MSE 17.81 to 18.57, against 17.50). Tesla's price does
 not help predict Apple's, or the reverse, once a one-day leak is removed.
 
-[Code and full results](arima_family/) · [Explained on the page](../../docs/index.html#p-arima)
+[Code and full results](arima_family/) · [Explained on the page](https://vibhuverma17.github.io/timeseries/#p-arima)
 
 ## [Rolling ARIMA](rolling_arima/)
 
@@ -24,7 +24,7 @@ not help predict Apple's, or the reverse, once a one-day leak is removed.
 **Our result:** Over 450 forecasts, ARIMA's error is $2.93 to $2.95 against $2.86 for yesterday's price. The plot looks
 impressive only because every forecast sits next to yesterday's price.
 
-[Code and full results](rolling_arima/) · [Explained on the page](../../docs/index.html#p-walk)
+[Code and full results](rolling_arima/) · [Explained on the page](https://vibhuverma17.github.io/timeseries/#p-walk)
 
 ## [Auto SARIMA](sarima/)
 
@@ -35,4 +35,4 @@ impressive only because every forecast sits next to yesterday's price.
 **Our result:** It picks (0,1,1)(1,0,0,5). On the last 48 days it loses to the last known price ($18.51 against
 $12.77). Averaged over 20 start days the two are level ($9.41 and $9.67), so neither window alone settles it.
 
-[Code and full results](sarima/) · [Explained on the page](../../docs/index.html#p-sarima)
+[Code and full results](sarima/) · [Explained on the page](https://vibhuverma17.github.io/timeseries/#p-sarima)

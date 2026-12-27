@@ -1,8 +1,7 @@
 # The page
 
-[`index.html`](index.html) is the whole page. It is self-contained apart from the images in [`figures/`](figures/) and
-[`gifs/`](gifs/), so it opens in any browser straight from this folder. To publish it as a site, serve this folder with
-GitHub Pages.
+[`index.html`](index.html) is the whole page, published at **https://vibhuverma17.github.io/timeseries/**. GitHub Pages serves this folder, so
+pushing a change to `main` updates the site. Its images are in [`figures/`](figures/) and [`gifs/`](gifs/).
 
 The figures are copies of the ones in each experiment's `results/figures/`. To redraw the GIF, run this from the
 repo root:
@@ -13,24 +12,24 @@ uv run --with pillow python docs/gifs/make_gifs.py
 
 ## Every section
 
-### [Part I · Foundations](index.html#part-one)
+### [Part I · Foundations](https://vibhuverma17.github.io/timeseries/#part-one)
 
-- **1** · [What a series is made of](index.html#p-parts)
-- **2** · [Decomposition](index.html#p-decompose)
-- **3** · [Stationarity](index.html#p-stationary)
-- **4** · [White noise, random walks and autocorrelation](index.html#p-walkrandom)
-- **5** · [Smoothing](index.html#p-smooth)
+- **1** · [What a series is made of](https://vibhuverma17.github.io/timeseries/#p-parts)
+- **2** · [Decomposition](https://vibhuverma17.github.io/timeseries/#p-decompose)
+- **3** · [Stationarity](https://vibhuverma17.github.io/timeseries/#p-stationary)
+- **4** · [White noise, random walks and autocorrelation](https://vibhuverma17.github.io/timeseries/#p-walkrandom)
+- **5** · [Smoothing](https://vibhuverma17.github.io/timeseries/#p-smooth)
 
-### [Part II · Classical models](index.html#part-two)
+### [Part II · Classical models](https://vibhuverma17.github.io/timeseries/#part-two)
 
-- **6** · [From AR to SARIMA](index.html#p-arima)
-- **7** · [Several series at once](index.html#p-vector)
-- **8** · [Testing forecasts honestly](index.html#p-walk)
-- **9** · [Letting a search choose](index.html#p-sarima)
+- **6** · [From AR to SARIMA](https://vibhuverma17.github.io/timeseries/#p-arima)
+- **7** · [Several series at once](https://vibhuverma17.github.io/timeseries/#p-vector)
+- **8** · [Testing forecasts honestly](https://vibhuverma17.github.io/timeseries/#p-walk)
+- **9** · [Letting a search choose](https://vibhuverma17.github.io/timeseries/#p-sarima)
 
-### [Part III · Deep learning](index.html#part-three)
+### [Part III · Deep learning](https://vibhuverma17.github.io/timeseries/#part-three)
 
-- **10** · [LSTM and Transformer](index.html#p-deep)
-- **11** · [What goes in matters more than the model](index.html#p-inputs)
+- **10** · [LSTM and Transformer](https://vibhuverma17.github.io/timeseries/#p-deep)
+- **11** · [What goes in matters more than the model](https://vibhuverma17.github.io/timeseries/#p-inputs)
 
-### [Checklist · Before you model](index.html#part-prep)
+### [Checklist · Before you model](https://vibhuverma17.github.io/timeseries/#part-prep)
